@@ -43,7 +43,9 @@
  ],
  "notes": "wall-backing and wall-in-air were written because of this print, so it cannot count as a test of them. The slicer gave no warning about the loose strip.",
  "photos": [
-  "crack.jpg"
+  "crack.jpg",
+  "loose-strip.jpg",
+  "hook-v2.jpg"
  ],
  "learned": "Four changes went into one 81 g print (thinner walls, thicker rim, ramp, new hook) and none had been tried alone. Try a mating part by itself first: the next hook took 0.2 g.",
  "written_from_this": [

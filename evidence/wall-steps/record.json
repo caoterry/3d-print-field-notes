@@ -32,6 +32,7 @@
   "lines on 1 or 5": "something else causes them; withdraw the rule"
  },
  "photos": [
+  "front.jpg",
   "back.jpg"
  ],
  "result": "Where: right on all five panels. How bad: wrong. The agent expected ugly lines; the check itself had said pass, and that was the better call.",
