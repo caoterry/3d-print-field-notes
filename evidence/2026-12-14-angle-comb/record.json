@@ -1,0 +1,37 @@
+{
+ "id": "2026-12-14-angle-comb",
+ "printed": "2026-12-14",
+ "printer": "Bambu Lab P2S, 0.4 mm nozzle",
+ "filament": "PLA Basic, white",
+ "process": "0.20mm Standard, no support, Standard speed",
+ "design": {
+  "kind": "own",
+  "part": "ten sloped teeth, 20 to 50 degrees from horizontal, 10 mm high",
+  "files": [
+   "comb.scad",
+   "comb.stl"
+  ]
+ },
+ "said_before_print": true,
+ "said": [
+  "overhang-band"
+ ],
+ "prediction": "20 degrees fails badly and serves as the bad reference; the first tooth the owner accepts is 32; two 30 degree teeth look the same",
+ "seen": [
+  {
+   "rule": "overhang-band",
+   "what": "the 20 and 24 degree teeth were uneven, no strings; the owner found the difference between 20 and 36 degrees too small to be useful",
+   "source": "owner, part in hand",
+   "severity": "faint"
+  },
+  {
+   "rule": null,
+   "what": "every tooth except 50 is slightly sunken over the lowest 2 mm",
+   "source": "owner, part in hand"
+  }
+ ],
+ "result": "Failed as an experiment, in the owner's words too. The order was right (20 and 24 worst); the severity was wrong, so there was no bad reference to compare with, and no single photo showed the answer.",
+ "learned": "Nothing on a test piece is certain to fail until it has failed. Take the bad reference from a real part that came out bad.",
+ "photos": [],
+ "notes": "Checked again on 2026-12-17: the newer wall-in-air check lists one 18 mm spot at 0.4 mm. Nobody reported anything there."
+}

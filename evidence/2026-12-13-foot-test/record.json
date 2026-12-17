@@ -1,0 +1,36 @@
+{
+ "id": "2026-12-13-foot-test",
+ "printed": "2026-12-13",
+ "printer": "Bambu Lab P2S, 0.4 mm nozzle",
+ "filament": "PLA Basic, white",
+ "process": "0.20mm Standard, no support",
+ "design": {
+  "kind": "own",
+  "part": "two edge samples, 25 and 35 degrees from horizontal",
+  "files": [
+   "foot-test.scad",
+   "foot-test.stl.zip"
+  ]
+ },
+ "said_before_print": false,
+ "said": [
+  "overhang-band"
+ ],
+ "seen": [
+  {
+   "rule": "overhang-band",
+   "what": "the 25 degree edge came out jagged and rough; nothing reported on the 35 degree edge",
+   "source": "photo read by the agent for 25, owner for 35"
+  },
+  {
+   "rule": null,
+   "what": "a visible band 3 to 4 mm up, where a 4 mm floor closes over infill",
+   "source": "owner, part in hand"
+  }
+ ],
+ "photos": [],
+ "learned": "35 degrees at the plate is enough on this printer. Keep floors thin: the band followed the top of the 4 mm floor and was not there on the 2 mm one.",
+ "written_from_this": [
+  "overhang-band"
+ ]
+}

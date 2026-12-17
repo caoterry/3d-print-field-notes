@@ -1,0 +1,29 @@
+{
+ "id": "2026-12-15-litter-box-gate",
+ "printed": "2026-12-15",
+ "printer": "Bambu Lab P2S, 0.4 mm nozzle",
+ "filament": "PETG Basic, gray",
+ "process": "0.20mm Standard with the profile author's changes, among them a concentric first layer; tree support",
+ "design": {
+  "kind": "other",
+  "part": "litter box gate, 246 mm wide flat panel",
+  "link": "https://makerworld.com/en/models/1888458"
+ },
+ "said_before_print": false,
+ "said": [
+  "first-layer-pattern"
+ ],
+ "seen": [
+  {
+   "rule": "first-layer-pattern",
+   "what": "the face on the plate tore at both lower corners: a groove about 6 mm from the edge, and a wrinkled patch of about 6 x 22 mm",
+   "source": "owner, and photos"
+  }
+ ],
+ "notes": "The check was written because of this print, so it is not a test of it. Not proven by an on/off pair: the same panel was never printed with the default pattern.",
+ "learned": "A downloaded profile carries its author's settings. Go through them one by one; a setting made for small bins is not made for a wide panel.",
+ "photos": [],
+ "written_from_this": [
+  "first-layer-pattern"
+ ]
+}

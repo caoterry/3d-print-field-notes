@@ -1,0 +1,25 @@
+{
+ "id": "2026-12-14-drying-rack",
+ "printed": "2026-12-14",
+ "printer": "Bambu Lab P2S, 0.4 mm nozzle",
+ "filament": "PETG Basic, gray",
+ "process": "0.20mm Standard, 3 walls, no support",
+ "design": {
+  "kind": "other",
+  "part": "shaker drying rack",
+  "link": "https://makerworld.com/en/models/1125088"
+ },
+ "said_before_print": true,
+ "said": [],
+ "prediction": "clean; only two small spots: a ring 0.4 to 0.6 mm above the plate, and one 56 mm up in the middle",
+ "seen": [
+  {
+   "rule": "overhang-band",
+   "what": "steps and roughness on the rounded edge at the plate, about 2 mm high; a tangle of loops under the place where the fins meet",
+   "source": "photos from the owner, who called them flaws"
+  }
+ ],
+ "result": "Both places were named in advance and both were played down. The ring at the plate has been a stop since; the second was an unsupported bridge, which the check did not count.",
+ "learned": "Severity is the weak side of every prediction so far, not location.",
+ "photos": []
+}

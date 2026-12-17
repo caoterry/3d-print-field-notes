@@ -1,0 +1,22 @@
+{
+ "id": "2026-12-12-foot-coupons",
+ "printed": "2026-12-12",
+ "printer": "Bambu Lab P2S, 0.4 mm nozzle",
+ "filament": "PLA Basic, white",
+ "process": "two pieces on one plate: 0.12mm and 0.08mm High Quality, no support",
+ "design": {
+  "kind": "own",
+  "part": "one end of the bucket foot, lowest 22 mm, without the rounded edge",
+  "files": [
+   "coupon.scad",
+   "coupon-end-012.stl.zip",
+   "coupon-end-008.stl.zip"
+  ]
+ },
+ "said_before_print": false,
+ "said": [],
+ "seen": [],
+ "clean": "both far better than the bucket, and that proved nothing: three things had changed at once",
+ "learned": "The rounded edge was removed, the layers were thinner, and the High Quality presets print the outer wall at 60 mm/s instead of 200. No piece was printed the old way for comparison. Change one thing, keep one piece that must fail.",
+ "photos": []
+}

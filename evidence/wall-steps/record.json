@@ -1,0 +1,39 @@
+{
+ "id": "wall-steps",
+ "printed": "2026-12-17",
+ "printer": "Bambu Lab P2S, 0.4 mm nozzle",
+ "filament": "PLA Basic, gray",
+ "process": "0.20mm Standard, no support, no brim; speed mode not recorded (the agent asked for Silent)",
+ "design": {
+  "kind": "own",
+  "part": "five thin panels with coplanar front faces",
+  "files": [
+   "wall-steps.scad",
+   "wall-steps.stl",
+   "wall-steps-and-hook-v3.gcode.zip"
+  ]
+ },
+ "said_before_print": true,
+ "said": [],
+ "seen": [
+  {
+   "rule": "wall-backing",
+   "severity": "faint",
+   "what": "thin, smooth lines on panels 2, 3 and 4 exactly where predicted, clearer on the back than on the front; panels 1 and 5 clean",
+   "source": "photos, read by the agent; the owner: thin lines, not a problem at all, far better than the bucket"
+  }
+ ],
+ "pending": false,
+ "prediction": "panel 1 clean; panel 2 an upright line 7 mm from the left edge; panel 3 a slanted line from 17.5 mm up the left edge to 15 mm along the foot; panel 4 a level line 8.5 mm above the foot; panel 5 clean. Read off the sliced toolpath by the agent. The wall-backing check itself says pass: the lines are too short for its limits",
+ "if": {
+  "lines on 2, 3, 4 and none on 1, 5": "the rule holds on small upright faces; set the limits by line length",
+  "only some of 2, 3, 4": "keep only the kinds that show",
+  "none": "the rule needs a sloped face, or it is wrong; print a sloped plate before trusting it",
+  "lines on 1 or 5": "something else causes them; withdraw the rule"
+ },
+ "photos": [
+  "back.jpg"
+ ],
+ "result": "Where: right on all five panels. How bad: wrong. The agent expected ugly lines; the check itself had said pass, and that was the better call.",
+ "learned": "A change of line count alone leaves a faint line. On this plate the boundary moved tidily, 0 to 0.17 mm per layer. bucket-corner-pair later showed both kinds side by side: ragged looks like a crack, tidy leaves a faint line. This plate was also upright and sliced slower: 143 mm/s on the outer wall, against 200 on the bucket."
+}

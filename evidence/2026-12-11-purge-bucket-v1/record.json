@@ -1,0 +1,28 @@
+{
+ "id": "2026-12-11-purge-bucket-v1",
+ "printed": "2026-12-11",
+ "printer": "Bambu Lab P2S, 0.4 mm nozzle",
+ "filament": "PLA Basic, white",
+ "process": "0.20mm Standard, tree support on the ends of the foot",
+ "design": {
+  "kind": "own",
+  "part": "hanging purge bucket, 2.0 mm walls",
+  "files": [
+   "purge-bucket-v1.stl.zip"
+  ]
+ },
+ "said_before_print": false,
+ "said": [
+  "overhang-band"
+ ],
+ "seen": [
+  {
+   "rule": "overhang-band",
+   "what": "droop and fine lines on roughly the lowest 20 layers, around the edge of the foot",
+   "source": "owner, part in hand"
+  }
+ ],
+ "notes": "The walls change line count at the same places as v2, but always behind a full inner wall. Nobody reported lines on the outside. Both ends of the foot had tree support, so support marks may be part of what was seen.",
+ "photos": [],
+ "learned": "A rounded edge that touches the plate starts almost flat, so its first millimetres are an overhang. Use a straight slope of 35 degrees or steeper instead."
+}

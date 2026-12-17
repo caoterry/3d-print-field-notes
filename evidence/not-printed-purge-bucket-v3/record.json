@@ -1,0 +1,28 @@
+{
+ "id": "not-printed-purge-bucket-v3",
+ "printed": null,
+ "printer": "Bambu Lab P2S, 0.4 mm nozzle",
+ "filament": "PLA Basic, gray",
+ "process": "0.20mm Standard, no support, 5 mm outer brim",
+ "design": {
+  "kind": "own",
+  "part": "the same design in a smaller size (160 x 164 mm on the plate, against 188 x 178), every layer 1.6 mm thick, no local thickening",
+  "files": [
+   "purge-bucket-v3.stl.zip"
+  ]
+ },
+ "said_before_print": true,
+ "said": [
+  "slicer-warning"
+ ],
+ "seen": [],
+ "pending": true,
+ "prediction": "no ripples and no crack-like lines on the outside; small burrs at the upper corners of the handle hole, as on v2",
+ "photos": [],
+ "sizes": {
+  "A, as large as now": "188 x 178 mm, about 540 mL, 2 h 02 min, 90 g",
+  "B, recommended": "160 x 164 mm, about 400 mL, 1 h 46 min, 74 g",
+  "C": "140 x 153 mm, about 310 mL, 1 h 37 min, 63 g"
+ },
+ "notes": "Only size B is here as a model. The owner has not picked yet."
+}

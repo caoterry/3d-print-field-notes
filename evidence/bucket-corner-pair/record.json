@@ -1,0 +1,73 @@
+{
+ "id": "bucket-corner-pair",
+ "printed": "2026-12-17",
+ "pending": false,
+ "printer": "Bambu Lab P2S, 0.4 mm nozzle",
+ "filament": "PLA Basic, gray",
+ "process": "0.20mm Standard, no support, 5 mm outer brim, printer speed mode Standard (100 %)",
+ "design": {
+  "kind": "own",
+  "part": "the cracked end cut out of purge-bucket-v2 (A, one notch), and the same end with every layer 1.6 mm thick (B, two notches); 12 to 40 mm above the plate, side by side",
+  "files": [
+   "cut.scad",
+   "cutA.stl",
+   "cutB.stl",
+   "corner-pair.gcode.zip"
+  ]
+ },
+ "said_before_print": true,
+ "said": [
+  "wall-backing"
+ ],
+ "seen": [
+  {
+   "rule": "wall-backing",
+   "what": "A: the same crack-like patch in the same place, in four clusters instead of one unbroken line, with a faint line along the slanted boundary next to it. B: clean",
+   "source": "photos, read by the agent; the owner: congratulations"
+  }
+ ],
+ "prediction": "A shows the same crack-like patch, as bad as on the bucket; B does not (a few tiny marks are possible at the very tip, near the back wall)",
+ "conditions": {
+  "sliced outer wall mm/s": {
+   "bucket": 200,
+   "A": 200,
+   "B": 200,
+   "wall-steps": 143
+  },
+  "sliced inner wall mm/s": {
+   "bucket": 258,
+   "A": 258,
+   "B": 258,
+   "wall-steps": 144
+  },
+  "sliced gap fill mm/s": {
+   "bucket": 177,
+   "A": 177
+  },
+  "seconds per layer": {
+   "bucket": 7.9,
+   "pair": 5.6,
+   "wall-steps": 3.7
+  },
+  "not the same": "the bucket was printed in the printer's Silent mode, which halves every speed above; this pair runs in Standard. Nobody noted which mode wall-steps ran in. The floor and the lowest 12 mm are cut away.",
+  "boxes used": {
+   "bucket": "190,210,95,150,20,36",
+   "A": "126,146,130,190,8,24"
+  },
+  "where the inner wall ends, A against bucket": "median 0.5 mm apart, at most 2 mm, over 74 layers"
+ },
+ "if": {
+  "A bad, B clean": "the defect can be switched on and off with wall thickness alone; print the new bucket",
+  "A bad, B bad": "thickness is not the cause; do not print the new bucket",
+  "A clean": "not reproduced, whatever B looks like; print A once more in Silent before giving up on the explanation"
+ },
+ "photos": [
+  "backing-map.png"
+ ],
+ "notes": "The check also notes B, but only along its cut top edge and near the back wall, 21 to 28 mm up; not where the crack was. A is a copy of the spot the check was written from, so this does not test the check on a new part. B is told apart by its notches in the inside photo; the outside photo of B shows no notch and was matched by its missing crack.",
+ "written_from_this": [
+  "wall-backing"
+ ],
+ "result": "A bad, B clean: the crack-like patch can be switched on and off with wall thickness alone. Location right. Severity nearly right: A is patchier than the bucket.",
+ "learned": "It is the ragged boundary that looks like a crack, not the change of line count. Piece A has both kinds on one face: where the inner wall ends at a slightly different place on every layer there is a crack; where it moves tidily there is only a faint line. The four ragged heights in the toolpath match the four clusters in the photo in number and order (heights matched by eye to about 1 mm). Over that patch 45 mm of wall flips from layer to layer on the bucket and 30 mm on A, which fits A being patchier. The thickness is proven by the pair; this reading of why is supported, not proven."
+}

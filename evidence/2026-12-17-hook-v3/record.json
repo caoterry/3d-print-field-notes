@@ -1,0 +1,22 @@
+{
+ "id": "2026-12-17-hook-v3",
+ "printed": "2026-12-17",
+ "printer": "Bambu Lab P2S, 0.4 mm nozzle",
+ "filament": "PLA Basic, gray",
+ "process": "0.20mm Standard, 6 walls, 5 mm outer brim; speed mode not recorded; about 9 minutes and 0.2 g on its own",
+ "design": {
+  "kind": "own",
+  "part": "round wall hook, 10 mm across, 4.9 mm high, with the tapered seat of the original part",
+  "files": [
+   "hook-v3.stl"
+  ]
+ },
+ "said_before_print": true,
+ "said": [],
+ "seen": [],
+ "prediction": "sits flush against the machine, and the bucket stops rocking back and forth",
+ "clean": "the owner: a good hook, steadier to mount, and the bucket hangs steadier",
+ "learned": "Most of the wobble came from the hook, not from the bucket. Copy every surface of a mating part, including the one you cannot see.",
+ "photos": [],
+ "result": "In line with the prediction. Nobody measured whether it sits flush."
+}

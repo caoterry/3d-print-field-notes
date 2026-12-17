@@ -1,0 +1,39 @@
+{
+ "id": "2026-12-12-overhang-plate-a",
+ "printed": "2026-12-12",
+ "printer": "Bambu Lab P2S, 0.4 mm nozzle",
+ "filament": "PLA Basic, white",
+ "process": "0.20mm Standard, no support",
+ "design": {
+  "kind": "own",
+  "part": "overhang test plate: one crown, two cut-off bucket feet",
+  "files": [
+   "plate.scad",
+   "crown.scad",
+   "plate-A.stl.zip"
+  ]
+ },
+ "said_before_print": false,
+ "said": [
+  "overhang-band"
+ ],
+ "seen": [
+  {
+   "rule": "overhang-band",
+   "what": "strings across the flattest part of the crown inside; uneven edge, 0 to 2 mm up, on the feet",
+   "source": "owner, part in hand"
+  }
+ ],
+ "photos": [],
+ "wrong": [
+  {
+   "rule": "overhang-band",
+   "what": "also flagged the outside of the crown below about 26 degrees; the owner said the outside was fine"
+  }
+ ],
+ "learned": "A face that leans inward (like the inside of a bowl) strings earlier than one that leans outward. The check cannot tell them apart yet.",
+ "written_from_this": [
+  "overhang-band"
+ ],
+ "notes": "The limits were set with the two feet on this plate; the crown was not used for them."
+}
