@@ -21,7 +21,14 @@ For FDM/FFF prints. Everything here was seen on our own prints: one Bambu Lab P2
 
 - **Check:** a single clean change in what is behind the outer wall: a floor that ends, a wall that gains one line.
 - **Worth fixing?** The owner of ours did not mind it.
-- **How sure:** Seen, where we predicted it. [Evidence](../evidence/wall-steps).
+- **Also:** a slanted one beside a corner means the wall gets thinner towards that corner. Ours ended in a small slit at the rim.
+- **How sure:** Seen twice: where we predicted it ([evidence](../evidence/wall-steps)), and where we had not looked ([evidence](../evidence/2026-12-17-purge-bucket-v3)). `python3 -m printgate check` lists such edges as `wall-backing-edge`.
+
+## Short bars beside a corner, each a few layers thick
+
+- **Check:** where the outer wall of that face starts on those layers. Ours started at that corner after a 158 mm empty move on 15 layers in three groups, and right after the inner wall on every other layer. `python3 -m printgate check` lists such groups as `wall-start-jump`.
+- **What worked:** nothing tried yet. On our part the groups sit where a thin zone in the wall begins, so making the wall even there is the first thing we would try.
+- **How sure:** Seen once. The places match; the reason the start looks different is a guess. [Evidence](../evidence/2026-12-17-purge-bucket-v3).
 
 ## A strip came loose near the top, and the slicer did not warn
 

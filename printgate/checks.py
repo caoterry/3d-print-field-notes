@@ -119,9 +119,10 @@ class WallBacking:
     RUN = 4.0      # mm; shorter changes happen at every corner and are ignored
     LIST = 300.0   # mm; 272 was not noticed (purge-bucket-v1), 318 to 853 were (purge-bucket-v2)
     TALL = 10.0    # mm; flat boundaries (a floor, a chamfer) are a note, tall ones a stop
+    EDGE = 5.0     # mm; a tidy edge at least this tall is listed as a note (18 mm tall on purge-bucket-v3, a faint line)
 
     def __init__(self):
-        self.below, self.points = None, []
+        self.below, self.points, self.edges = None, [], []
 
     def _smooth(self, states, lengths):
         runs = []
@@ -150,6 +151,9 @@ class WallBacking:
                 loop += pts
                 continue
             states = self._smooth([inner.get(x, y) is not None for x, y, _ in loop], [p[2] for p in loop])
+            for k in range(1, len(loop)):
+                if states[k] != states[k - 1] and z > 2.5:
+                    self.edges.append((loop[k][0], loop[k][1], z, 0.0))
             for (x, y, n), s in zip(loop, states):
                 here.add(x, y, "backed" if s else "open")
                 was = self.below.get(x, y) if self.below is not None and z > 2.5 else None
@@ -159,10 +163,20 @@ class WallBacking:
         self.below = here
 
     def findings(self):
-        return [Finding(self.rule, "stop" if c["z"][1] - c["z"][0] >= self.TALL else "note",
-                        "the line count behind the outer wall changes here; expect a visible line",
-                        c["length"], c["z"], c["x"], c["y"])
-                for c in clusters(self.points, 4.0) if c["length"] >= self.LIST]
+        out = [Finding(self.rule, "stop" if c["z"][1] - c["z"][0] >= self.TALL else "note",
+                       "the line count behind the outer wall changes here; expect a visible line",
+                       c["length"], c["z"], c["x"], c["y"])
+               for c in clusters(self.points, 4.0) if c["length"] >= self.LIST]
+
+        def inside(c, f):
+            return all(f_[0] - 4 <= c_[0] and c_[1] <= f_[1] + 4 for c_, f_ in ((c["x"], f.x), (c["y"], f.y), (c["z"], f.z)))
+        for c in clusters(self.edges, 2.0):
+            tall = c["z"][1] - c["z"][0]
+            if tall >= self.EDGE and not any(inside(c, f) for f in out):
+                out.append(Finding("wall-backing-edge", "note",
+                                   "the wall is too thin for inner walls on one side of a tidy edge here; expect a faint line along it",
+                                   tall, c["z"], c["x"], c["y"]))
+        return out
 
 
 class OverhangBand:
@@ -190,6 +204,75 @@ class OverhangBand:
         return out
 
 
+class WallStartJump:
+    """Outer walls that start right after a long empty move on some layers and not on the layers between.
+
+    On purge-bucket-v3 the outer wall of the back face started after a 158 mm
+    empty move on 15 layers in three groups, and right after the inner wall on
+    every other layer. Three short bars showed on the back, next to that corner,
+    at those heights. Seen once. Why the start looks different is a guess: the
+    nozzle loses a little plastic on the way. Shorter moves (46 and 47 mm, three
+    other places on the same part) left nothing that shows in the photos.
+    """
+    rule = "wall-start-jump"
+    JUMP = 100.0   # mm of empty move before the wall; 158 left bars, 47 did not (purge-bucket-v3). The 100 is a guess between the two
+    LOOP = 60.0    # mm; shorter loops (holes, small posts) are ignored
+    SAME = 4.0     # mm; starts this close on other layers count as the same place
+    WINDOW = 10    # layers; a start without the jump this close above or below makes the jump layers stand out
+    LAYERS = 3     # fewer jump layers than this at one place are not listed
+    BAND = 10      # layers; a taller unbroken group is a zone, not a bar, and is not counted (4, 6 and 5 on purge-bucket-v3)
+
+    def __init__(self):
+        self.n, self.starts = 0, []   # [layer number, z, x, y, jump, loop length]
+
+    def layer(self, z, runs):
+        self.n += 1
+        end, was = None, ""
+        for f, pts in runs:
+            if not pts:
+                continue
+            if f == "Outer wall":
+                gap = math.dist(end, pts[0][:2]) if end else None
+                if was == "Outer wall" and gap is not None and gap < 1.5 and self.starts and self.starts[-1][0] == self.n:
+                    self.starts[-1][5] += sum(p[2] for p in pts)
+                else:
+                    self.starts.append([self.n, z, pts[0][0], pts[0][1], gap if gap is not None else 0.0, sum(p[2] for p in pts)])
+            end, was = pts[-1][:2], f
+
+    def findings(self):
+        starts = [s for s in self.starts if s[5] >= self.LOOP and s[1] > 2.5]
+        groups = []
+        for s in starts:
+            if s[4] < self.JUMP:
+                continue
+            for g in groups:
+                if math.dist(g[-1][2:4], s[2:4]) <= self.SAME and s[0] - g[-1][0] <= self.WINDOW * 3:
+                    g.append(s)
+                    break
+            else:
+                groups.append([s])
+        out = []
+        for g in groups:
+            lo, hi = g[0][0], g[-1][0]
+            plain = [s for s in starts if s[4] < self.JUMP and lo - self.WINDOW <= s[0] <= hi + self.WINDOW
+                     and min(math.dist(s[2:4], j[2:4]) for j in g) <= self.SAME]
+            runs = [[g[0]]]
+            for a, b in zip(g, g[1:]):
+                if b[0] - a[0] > 1:
+                    runs.append([])
+                runs[-1].append(b)
+            g = [s for r in runs if len(r) <= self.BAND for s in r]
+            bands = sum(1 for r in runs if len(r) <= self.BAND)
+            if len(g) < self.LAYERS or not plain:
+                continue
+            xs, ys = [s[2] for s in g], [s[3] for s in g]
+            out.append(Finding(self.rule, "note",
+                               f"the outer wall starts after a {max(s[4] for s in g):.0f} mm empty move on {len(g)} layers in {bands} group(s), "
+                               "and without it on the layers between; expect a short bar next to the seam for each group",
+                               len(g) * 1.0, (g[0][1], g[-1][1]), (min(xs), max(xs)), (min(ys), max(ys))))
+        return out
+
+
 def settings_findings(cfg, printer=None):
     out = []
     pattern = cfg.get("bottom_surface_pattern", "monotonic")
@@ -204,7 +287,7 @@ def settings_findings(cfg, printer=None):
 def run(path, plate=1, printer=None):
     from . import gcode
     cfg = gcode.settings(path, plate)
-    checks = [WallInAir(), WallBacking(), OverhangBand()]
+    checks = [WallInAir(), WallBacking(), OverhangBand(), WallStartJump()]
     for z, runs in gcode.layers(path, plate):
         for c in checks:
             c.layer(z, runs)
@@ -214,4 +297,4 @@ def run(path, plate=1, printer=None):
     return cfg, sorted(found, key=lambda f: (f.level != "stop", -f.length))
 
 
-__all__ = ["Finding", "WallInAir", "WallBacking", "OverhangBand", "run", "settings_findings"]
+__all__ = ["Finding", "WallInAir", "WallBacking", "OverhangBand", "WallStartJump", "run", "settings_findings"]

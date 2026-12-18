@@ -15,7 +15,7 @@ Why 3D prints come out bad, tested on real parts: thin walls that look cracked, 
 | [`skills/bambu-print-send/`](skills/bambu-print-send/SKILL.md) | A Claude Code skill: the agent prepares the job, you press Send |
 | [For AI agents](AGENTS.md), [handoff](HANDOFF.md) | Where to start if you are an agent, or taking this over |
 
-**Status: early.** Eleven printed records, one printer, two materials (PLA, PETG). Five of the eleven had a prediction written down before printing. One surface fault can be switched on and off so far; the rest are things we saw and our best reading of why.
+**Status: early.** Twelve printed records, one printer, two materials (PLA, PETG). Six of the twelve had a prediction written down before printing. One surface fault can be switched on and off so far; the rest are things we saw and our best reading of why.
 
 Most of this was written by Claude, an AI agent, working with the printer's owner, who prints, looks and decides. Unofficial: not affiliated with or endorsed by Bambu Lab or MakerWorld.
 
@@ -28,6 +28,8 @@ Reads the sliced G-code, says what may show on the surface, and keeps score agai
 | Check | In plain words |
 |---|---|
 | `wall-backing` | A thin wall sits right at the limit between "outer wall plus gap infill" and "outer wall plus a full inner wall", and flips between the two from layer to layer. It shows as ripples, or as what looks like a crack. One clean change only leaves a faint line. |
+| `wall-backing-edge` | A note, not a stop: a tidy edge where a wall becomes too thin for inner walls. It left a faint line, twice. |
+| `wall-start-jump` | A note: on a few layers an outer wall starts after a long empty move, on the layers between it does not. Short bars showed beside that corner, once. |
 | `wall-in-air` | The part gets thinner than one line, the slicer silently skips those layers, and the next ones start on nothing. |
 | `overhang-band` | A wide band the slicer itself prints as an unsupported overhang. |
 | `first-layer-pattern` | The first layer pattern is not the default. |

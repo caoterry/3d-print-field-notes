@@ -48,6 +48,17 @@ class Toolpath(unittest.TestCase):
         layers = [wall("Outer wall", 0, 200, 50) + wall("Inner wall", 0, 20 + 4 * (n % 40), 50.4) for n in range(150)]
         self.assertIn("wall-backing", {rule for rule, _ in self.rules(layers)})
 
+    def test_tidy_backing_edge_is_a_note_not_a_stop(self):
+        layer = wall("Outer wall", 0, 100, 50) + wall("Inner wall", 40, 100, 50.4)
+        self.assertEqual(self.rules([layer] * 100), {("wall-backing-edge", "note")})
+
+    def test_wall_that_starts_after_a_long_move_on_a_few_layers(self):
+        plain = wall("Inner wall", 150, 0, 50.4) + wall("Outer wall", 0, 150, 50)
+        jump = wall("Inner wall", 0, 150, 50.4) + wall("Outer wall", 0, 150, 50)
+        self.assertEqual(self.rules([plain] * 20 + [jump] * 4 + [plain] * 6 + [jump] * 5 + [plain] * 20), {("wall-start-jump", "note")})
+        self.assertEqual(self.rules([jump] * 60), set())      # every layer the same: no bars
+        self.assertEqual(self.rules([plain] * 20 + [jump] * 30 + [plain] * 20), set())   # a tall zone is not a bar
+
     def test_wrong_printer_and_first_layer_pattern(self):
         head = ("; printer_model = Bambu Lab A1", "; bottom_surface_pattern = concentric")
         got = {r for r, _ in self.rules([wall("Outer wall", 0, 100, 50)] * 5, head=head)}

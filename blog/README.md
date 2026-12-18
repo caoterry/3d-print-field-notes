@@ -4,6 +4,7 @@ One post per finished experiment, written the same day, while the parts are stil
 
 | Date | Post |
 |---|---|
+| 2026-12-17 | Thin-walled print is clean except for a faint slanted line and a few short bars by one corner? Read the sliced file there ([English](2026-12-17-faint-line-and-bars-by-a-corner.md), [中文](2026-12-17-faint-line-and-bars-by-a-corner.zh.md)) |
 | 2026-12-17 | Thin 3D-printed wall looks cracked? Check if its thickness sits at the gap infill limit ([English](2026-12-17-thin-wall-looks-cracked.md), [中文](2026-12-17-thin-wall-looks-cracked.zh.md)) |
 
 ## Rules

@@ -1,0 +1,77 @@
+{
+ "id": "2026-12-17-purge-bucket-v3",
+ "printed": "2026-12-17",
+ "printer": "Bambu Lab P2S, 0.4 mm nozzle",
+ "filament": "PLA Basic, gray",
+ "process": "0.20mm Standard, no support, 5 mm outer brim, seam at the back; sliced 1 h 48 min, 73.88 g, 820 layers; standard speed (100% when it started and when it finished)",
+ "design": {
+  "kind": "own",
+  "part": "the same design in a smaller size (160 x 164 mm on the plate, against 188 x 178), every layer 1.6 mm thick, no local thickening",
+  "files": [
+   "purge-bucket-v3.stl.zip",
+   "purge-bucket-v3.gcode.zip"
+  ]
+ },
+ "said_before_print": true,
+ "said": [
+  "slicer-warning"
+ ],
+ "seen": [
+  {
+   "rule": "slicer-warning",
+   "what": "the top edge of the handle hole sags a little along its whole length, with burrs at the upper corners; the slicer warning had been traced to this 17 mm edge before printing",
+   "source": "photo, read by the agent"
+  },
+  {
+   "rule": "wall-backing-edge",
+   "what": "a faint slanted line on each side beside the rear corner, from about 30 mm up to the rim at 48 mm, ending in a small slit at the rim. The model's side wall is 1.0 to 1.45 mm thick there, not the 1.6 mm we had said, so it is printed as outer wall, gap fill, outer wall; the edge of that zone moves about 0.1 mm per layer",
+   "source": "owner, part in hand, and photo; thickness measured on the model, toolpath read from the sliced file"
+  },
+  {
+   "rule": "wall-start-jump",
+   "what": "three short bars low on the back face beside both rear corners. On 15 layers (28.4 to 29.0, 30.2 to 31.2, 32.8 to 33.6 mm) the outer wall of that face starts after a 158 mm empty move; on every other layer of the body it starts right after the inner wall. Bar spacing in a square-on photo: 2.5 and 2.2 mm; in the file: 2.5 and 2.0 mm. Absolute heights read off the photo are about 1.5 mm lower than the file",
+   "source": "owner, part in hand, and photo; toolpath read from the sliced file"
+  },
+  {
+   "rule": null,
+   "what": "the lower rear edge is rough on the side where the seam runs along it for the first 26 mm; that edge also faces down",
+   "source": "photo, read by the agent"
+  },
+  {
+   "rule": null,
+   "what": "stepped rings around the face that sat on the plate",
+   "source": "photo, read by the agent"
+  },
+  {
+   "rule": null,
+   "what": "faint level lines across the side; the photo is too blurred to place them",
+   "source": "owner, part in hand"
+  }
+ ],
+ "prediction": "No ripples and no crack-like patch on the outside, at the rim, around the handle hole or on the lower curve. Small burrs at the upper corners of the handle hole, as on v2: its top edge is a 17 mm bridge, which is what the slicer warning points at. The strip at the top of the ramp does not come loose. Not predicted: whether purged filament catches on the top edge of the ramp, which only use will show.",
+ "photos": [
+  "hung.jpg",
+  "side-line.jpg",
+  "back-bars.jpg"
+ ],
+ "sizes": {
+  "A, as large as now": "188 x 178 mm, about 540 mL, 2 h 02 min, 90 g",
+  "B, recommended": "160 x 164 mm, about 400 mL, 1 h 46 min, 74 g",
+  "C": "140 x 153 mm, about 310 mL, 1 h 37 min, 63 g"
+ },
+ "notes": "Size B (160 mm) was printed. The prediction below and the 'if' table were written before printing and are left as they were.",
+ "if": {
+  "clean outside": "even walls also cure the ripples at the rim, not only the crack; move that row in what-we-know.md from untested to seen on a real part",
+  "ripples at the rim or handle hole": "thickening was not the only cause there; read the sliced layers at that height before changing anything",
+  "crack-like patch again": "the corner pair did not carry over to the whole part; compare the sliced files of the pair and the bucket",
+  "something new": "record it with rule null"
+ },
+ "result": "No ripples and no crack-like patch anywhere: the fix from the corner pair held on the whole part. The owner: small flaws, 'the rest is very good', and called it done. The strip at the top of the ramp is not in this model any more and nothing came loose. Not shown by photos: whether purged filament still catches in the neck.",
+ "wrong_before": "We wrote that every layer was 1.6 mm thick. Beside the two rear corners the model is thinner. The agent had seen a few millimetres of gap fill per layer in the sliced file before sending and did not look where it was.",
+ "written_from_this": [
+  "wall-backing-edge",
+  "wall-start-jump"
+ ],
+ "other_hits": "wall-start-jump as first written (40 mm) also pointed at three places with 46 to 47 mm moves (119.2 to 120.4 mm up at both edges of the neck, 159.6 to 160.6 mm up at the hook); nothing shows there in the photos, so the limit was set to 100 mm. wall-backing-edge also lists the two slanted edges of the keyhole in the back wall, where the edge is the hole itself.",
+ "learned": "A statement about the model ('1.6 mm everywhere') has to come from measuring the model or reading the sliced file. When the sliced file shows gap fill in a part that should have none, find where it is before sending."
+}

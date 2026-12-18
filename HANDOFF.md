@@ -25,7 +25,8 @@ Everything learned from one home printer about predicting what a print will look
 ## Where things stand
 
 - `evidence/bucket-corner-pair` is done: the cracked corner cracked again, the same corner with an even 1.6 mm wall came out clean. This is the one surface fault we can switch on and off.
-- Next is the new bucket, `evidence/not-printed-purge-bucket-v3`. The owner has not picked between three sizes; they are in that record, 160 mm was recommended. Write the result there. It will also show whether even walls cure the ripples at the rim.
+- The whole bucket with even walls is printed: `evidence/2026-12-17-purge-bucket-v3`. No ripples, no crack. Two small flaws were left by the rear corners, and both were traced in the sliced file: a faint slanted line where the wall is thinner than we had said, and three short bars where the outer wall starts after a long empty move. Neither has been switched on and off. If the bucket is printed again, cut the rear corner out of this version and out of a corrected one and print them side by side.
+- `wall-backing-edge` and `wall-start-jump` were written from that print. They are notes, and nothing has tested them yet.
 - The checks are young. Most were written from a single failed print, so finding that print again is not a test; the scoreboard leaves those out.
 - `compare` is new. It tells the `wall-steps` plate apart from the real bucket, which is the mistake it was written for. Its limits are first guesses.
 

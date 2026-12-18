@@ -82,3 +82,5 @@ One of our own mistakes is worth passing on. Our first way of measuring raggedne
 - [The five panels](../evidence/wall-steps)
 
 Next: the whole bucket with even walls.
+
+*Update, the same evening: it printed. No crack, no ripples, and two small flaws we had not predicted. [What came off the plate](2026-12-17-faint-line-and-bars-by-a-corner.md).*
